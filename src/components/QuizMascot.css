@@ -1,0 +1,282 @@
+.quiz-mascot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.mascot-container {
+    position: relative;
+}
+
+.mascot-body {
+    background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
+    border: 3px solid #3b82f6;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.mascot-face {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mascot-emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.mascot-eyes {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    letter-spacing: 8px;
+}
+
+.mascot-mouth {
+    font-size: 1.8rem;
+}
+
+.mascot-message {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(59, 130, 246, 0.9);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Moods */
+.quiz-mascot.happy .mascot-body {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+}
+
+.quiz-mascot.sad .mascot-body {
+    border-color: #94a3b8;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.quiz-mascot.excited .mascot-body {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    animation: wiggle 0.5s ease infinite;
+}
+
+.quiz-mascot.celebrating .mascot-body {
+    border-color: #ec4899;
+    background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+}
+
+.quiz-mascot.panic .mascot-body {
+    border-color: #ef4444;
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    animation: shake 0.3s ease infinite;
+}
+
+/* Animations */
+.quiz-mascot.bounce .mascot-body {
+    animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-20px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    75% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Effects */
+.sparkle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: sparkle-float 2s ease infinite;
+}
+
+.sparkle-1 {
+    top: -10px;
+    left: -10px;
+}
+
+.sparkle-2 {
+    top: -15px;
+    right: -10px;
+    animation-delay: 0.3s;
+}
+
+.sparkle-3 {
+    bottom: 10px;
+    left: -15px;
+    animation-delay: 0.6s;
+}
+
+@keyframes sparkle-float {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-15px) scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+.rain-cloud {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    animation: float 2s ease-in-out infinite;
+}
+
+.thought-bubble {
+    position: absolute;
+    top: -35px;
+    right: -5px;
+    font-size: 1.5rem;
+    animation: pulse 1.5s ease infinite;
+}
+
+.sweat {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.2rem;
+    animation: drip 1s ease infinite;
+}
+
+.sweat-2 {
+    right: 10px;
+    animation-delay: 0.3s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+@keyframes drip {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quiz-mascot {
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .mascot-body {
+        width: 70px;
+        height: 70px;
+    }
+
+    .mascot-emoji {
+        font-size: 2.5rem;
+    }
+
+    .mascot-eyes {
+        font-size: 0.9rem;
+        letter-spacing: 5px;
+    }
+
+    .mascot-mouth {
+        font-size: 1.2rem;
+    }
+
+    .mascot-message {
+        font-size: 0.65rem;
+        bottom: -30px;
+        padding: 4px 8px;
+    }
+}
