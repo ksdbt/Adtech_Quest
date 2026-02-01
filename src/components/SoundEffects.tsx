@@ -2,14 +2,12 @@ import { useEffect } from 'react';
 
 // Simple sound effects using Web Audio API
 class SoundPlayer {
-    private enabled: boolean = false;
 
     constructor() {
         // Sounds disabled
     }
 
-    setEnabled(enabled: boolean) {
-        this.enabled = false;
+    setEnabled(_enabled: boolean) {
     }
 
     playCorrect() { }
